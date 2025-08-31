@@ -1,0 +1,19 @@
+<?php
+session_start();
+include('../db.php');
+include('authentication.php');
+
+$user_id = $_SESSION['auth_user']['user_id'];
+$id = intval($_GET['id']);
+
+$query = "DELETE FROM disciples WHERE id = '$id' AND created_by = '$user_id'";
+
+if (mysqli_query($con, $query)) {
+    $_SESSION['message'] = "Disciple deleted successfully!";
+} else {
+    $_SESSION['message'] = "Error deleting disciple!";
+}
+
+header("Location: index.php");
+exit(0);
+?>
